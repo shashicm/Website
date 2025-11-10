@@ -1,6 +1,411 @@
-<html>
-	<body bg color="red<br>">
-		<h1>This is secound one Hellow This is Test Jenkins<br>
-			test two---LAST Trails----PROD </h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CityLink Classifieds | Discover Local Services & Deals</title>
+  <meta name="description" content="Find trusted service providers, properties, jobs, and local deals all in one place.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="scripts.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="top-bar" role="banner">
+    <div class="container top-bar__inner">
+      <a class="brand" href="#">CityLink</a>
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#listings">Listings</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="#support">Support</a></li>
+        </ul>
+      </nav>
+      <button class="button button--ghost" type="button">Post an Ad</button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__content">
+        <div class="hero__text">
+          <span class="eyebrow">Your trusted local marketplace</span>
+          <h1 id="hero-title">Discover services, deals, and providers near you</h1>
+          <p>CityLink connects millions of customers with verified professionals across home services, rentals, education, and more.</p>
+          <form id="search-form" class="search-panel" role="search">
+            <div class="field">
+              <label for="keyword">What are you looking for?</label>
+              <input type="search" id="keyword" name="keyword" placeholder="Plumber, 2 BHK flat, graphic designer..." autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="location">City</label>
+              <select id="location" name="location">
+                <option value="all">All cities</option>
+                <option value="chennai">Chennai</option>
+                <option value="bengaluru">Bengaluru</option>
+                <option value="mumbai">Mumbai</option>
+                <option value="hyderabad">Hyderabad</option>
+                <option value="delhi">Delhi NCR</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="category">Category</label>
+              <select id="category" name="category">
+                <option value="all">All categories</option>
+                <option value="home-services">Home Services</option>
+                <option value="real-estate">Real Estate</option>
+                <option value="education">Education &amp; Training</option>
+                <option value="events">Events &amp; Weddings</option>
+                <option value="jobs">Jobs</option>
+                <option value="business">Business Services</option>
+              </select>
+            </div>
+            <div class="field field--submit">
+              <button class="button button--primary" type="submit">Search now</button>
+            </div>
+          </form>
+          <dl class="hero__stats" aria-label="Highlights">
+            <div>
+              <dt>120k+</dt>
+              <dd>Verified professionals</dd>
+            </div>
+            <div>
+              <dt>450k+</dt>
+              <dd>Active listings</dd>
+            </div>
+            <div>
+              <dt>4.8 / 5</dt>
+              <dd>Avg. customer rating</dd>
+            </div>
+          </dl>
+        </div>
+        <div class="hero__showcase" aria-hidden="true">
+          <figure class="showcase-card">
+            <figcaption>Top Rated Home Cleaning</figcaption>
+            <span>Starting ₹799</span>
+          </figure>
+          <figure class="showcase-card">
+            <figcaption>Wedding Photographers</figcaption>
+            <span>Packages from ₹15k</span>
+          </figure>
+          <figure class="showcase-card">
+            <figcaption>Premium Co-working Spaces</figcaption>
+            <span>30+ spaces nearby</span>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="categories" aria-labelledby="categories-title">
+      <div class="container">
+        <div class="section-heading">
+          <h2 id="categories-title">Browse by top categories</h2>
+          <p>Curated collections to help you quickly connect with the right experts.</p>
+        </div>
+        <div class="category-grid">
+          <article class="category-card">
+            <span aria-hidden="true">🏠</span>
+            <h3>Home Services</h3>
+            <p>Plumbing, cleaning, salon at home, pest control &amp; more.</p>
+          </article>
+          <article class="category-card">
+            <span aria-hidden="true">🛋️</span>
+            <h3>Real Estate</h3>
+            <p>Rent, buy, or lease residential and commercial spaces.</p>
+          </article>
+          <article class="category-card">
+            <span aria-hidden="true">🎓</span>
+            <h3>Education &amp; Training</h3>
+            <p>Coaching, skill development, tuitions, and certifications.</p>
+          </article>
+          <article class="category-card">
+            <span aria-hidden="true">🎉</span>
+            <h3>Events &amp; Weddings</h3>
+            <p>Decor, catering, photography, venues, and entertainment.</p>
+          </article>
+          <article class="category-card">
+            <span aria-hidden="true">💼</span>
+            <h3>Business Services</h3>
+            <p>CA, digital marketing, legal advisors, staffing, more.</p>
+          </article>
+          <article class="category-card">
+            <span aria-hidden="true">💻</span>
+            <h3>Freelancers</h3>
+            <p>Designers, developers, writers, video editors, strategists.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="listings" class="listings" aria-labelledby="listings-title">
+      <div class="container">
+        <div class="section-heading">
+          <h2 id="listings-title">Trending near you</h2>
+          <p>Trusted listings with reviews, transparent pricing, and instant contact.</p>
+        </div>
+        <div class="listings__meta">
+          <strong><span data-results-count>6</span></strong> curated results
+        </div>
+        <div class="listing-grid" data-listing-grid>
+          <article class="listing-card" data-item data-category="home-services" data-location="chennai">
+            <header>
+              <span class="listing-card__badge">Prime</span>
+              <h3>UrbanFresh Deep Cleaning Experts</h3>
+            </header>
+            <p>Full home sanitization with eco-friendly solutions and trained staff.</p>
+            <ul>
+              <li>Service in Chennai</li>
+              <li>4.9 rating · 2.1k reviews</li>
+              <li>Slots available within 24 hrs</li>
+            </ul>
+            <footer>
+              <span class="price">Starts ₹1,299</span>
+              <button class="button button--secondary" type="button">View details</button>
+            </footer>
+          </article>
+
+          <article class="listing-card" data-item data-category="real-estate" data-location="bengaluru">
+            <header>
+              <span class="listing-card__badge listing-card__badge--alt">Verified</span>
+              <h3>2 BHK in HSR Layout</h3>
+            </header>
+            <p>Furnished apartment with modular kitchen, 24/7 security, and covered parking.</p>
+            <ul>
+              <li>HSR Layout · Bengaluru</li>
+              <li>1,120 sq.ft · 2 Baths</li>
+              <li>Brokerage free</li>
+            </ul>
+            <footer>
+              <span class="price">₹32,000 / month</span>
+              <button class="button button--secondary" type="button">Contact owner</button>
+            </footer>
+          </article>
+
+          <article class="listing-card" data-item data-category="education" data-location="mumbai">
+            <header>
+              <span class="listing-card__badge">Popular</span>
+              <h3>Data Science Weekend Bootcamp</h3>
+            </header>
+            <p>Hands-on training with industry mentors, job assistance, and capstone projects.</p>
+            <ul>
+              <li>Powai · Mumbai</li>
+              <li>Saturday &amp; Sunday · 10 weeks</li>
+              <li>Hybrid learning</li>
+            </ul>
+            <footer>
+              <span class="price">₹45,000</span>
+              <button class="button button--secondary" type="button">Reserve seat</button>
+            </footer>
+          </article>
+
+          <article class="listing-card" data-item data-category="events" data-location="hyderabad">
+            <header>
+              <span class="listing-card__badge listing-card__badge--alt">Featured</span>
+              <h3>Velvet Frame Wedding Planners</h3>
+            </header>
+            <p>Concept to execution with decor, hospitality, logistics, and entertainment.</p>
+            <ul>
+              <li>Hyderabad &amp; Secunderabad</li>
+              <li>End-to-end planning</li>
+              <li>Customizable themes</li>
+            </ul>
+            <footer>
+              <span class="price">Packages from ₹4.5L</span>
+              <button class="button button--secondary" type="button">Get quote</button>
+            </footer>
+          </article>
+
+          <article class="listing-card" data-item data-category="jobs" data-location="delhi">
+            <header>
+              <span class="listing-card__badge">Hot</span>
+              <h3>Senior UX Designer · Fintech</h3>
+            </header>
+            <p>Lead product design for a Series B startup; hybrid work with stock options.</p>
+            <ul>
+              <li>Gurugram · Delhi NCR</li>
+              <li>8+ years experience</li>
+              <li>Salary up to ₹38 LPA</li>
+            </ul>
+            <footer>
+              <span class="price">Apply now</span>
+              <button class="button button--secondary" type="button">View job</button>
+            </footer>
+          </article>
+
+          <article class="listing-card" data-item data-category="business" data-location="mumbai">
+            <header>
+              <span class="listing-card__badge listing-card__badge--alt">Verified</span>
+              <h3>ProScale Digital Marketing Agency</h3>
+            </header>
+            <p>360° marketing growth with SEO, ads, automation, and analytics dashboards.</p>
+            <ul>
+              <li>Pan-India service</li>
+              <li>Dedicated account manager</li>
+              <li>Trusted by 450+ brands</li>
+            </ul>
+            <footer>
+              <span class="price">Custom pricing</span>
+              <button class="button button--secondary" type="button">Schedule demo</button>
+            </footer>
+          </article>
+        </div>
+        <p class="listings__empty" role="status" aria-live="polite" hidden>No listings match your filters yet. Try a different search.</p>
+      </div>
+    </section>
+
+    <section id="services" class="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-heading">
+          <h2 id="services-title">Why businesses choose CityLink</h2>
+          <p>Grow your bookings with powerful tools built for local professionals.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card">
+            <h3>Smart lead management</h3>
+            <p>Respond to enquiries, send quotes, and manage conversations from one dashboard.</p>
+            <a href="#" class="service-link">See how it works</a>
+          </article>
+          <article class="service-card">
+            <h3>Verified profile boosts</h3>
+            <p>Build trust with verification badges, reviews, and spotlight placements.</p>
+            <a href="#" class="service-link">Upgrade your plan</a>
+          </article>
+          <article class="service-card">
+            <h3>Insightful analytics</h3>
+            <p>Track views, engagement, and conversion trends with weekly reports.</p>
+            <a href="#" class="service-link">View sample report</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-split" aria-labelledby="cta-title">
+      <div class="container cta-split__inner">
+        <div class="cta-split__text">
+          <h2 id="cta-title">Launch your business in front of 12M+ seekers</h2>
+          <p>List once and reach customers actively searching for services in your locality.</p>
+          <div class="cta-split__actions">
+            <button class="button button--primary" type="button">Create business profile</button>
+            <button class="button button--ghost" type="button">Talk to an expert</button>
+          </div>
+        </div>
+        <ul class="cta-split__list">
+          <li><strong>Instant visibility:</strong> Go live in under 5 minutes.</li>
+          <li><strong>Safety assured:</strong> Background checks &amp; dispute support.</li>
+          <li><strong>Smart matchmaking:</strong> AI routes relevant leads to you.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="testimonials" class="testimonials" aria-labelledby="testimonials-title">
+      <div class="container">
+        <div class="section-heading">
+          <h2 id="testimonials-title">Success stories from our community</h2>
+        </div>
+        <div class="testimonial-grid">
+          <figure class="testimonial-card">
+            <blockquote>
+              “Within 3 months, 70% of our wedding photography bookings came from CityLink. The verified badge made a huge difference.”
+            </blockquote>
+            <figcaption>
+              <span class="name">Asha &amp; Rohan</span>
+              <span class="role">Founders · Velvet Frames Studio</span>
+            </figcaption>
+          </figure>
+          <figure class="testimonial-card">
+            <blockquote>
+              “We scaled our cleaning business across 4 cities thanks to consistent leads and the mobile app’s quick responses.”
+            </blockquote>
+            <figcaption>
+              <span class="name">Karthik</span>
+              <span class="role">Director · UrbanFresh Services</span>
+            </figcaption>
+          </figure>
+          <figure class="testimonial-card">
+            <blockquote>
+              “The insights dashboard helps us understand which plans and keywords bring the best conversions each week.”
+            </blockquote>
+            <figcaption>
+              <span class="name">Surbhi</span>
+              <span class="role">Marketing Lead · ProScale Agency</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="support" class="support" aria-labelledby="support-title">
+      <div class="container support__inner">
+        <div>
+          <h2 id="support-title">Need assistance? We're here to help.</h2>
+          <p>Get personalized onboarding, advertising guidance, and 24/7 support via chat, phone, or email.</p>
+          <ul class="support__channels">
+            <li><span aria-hidden="true">💬</span> Live chat: 2 min average response time</li>
+            <li><span aria-hidden="true">📞</span> Call: 1800-120-9090</li>
+            <li><span aria-hidden="true">📧</span> Email: support@citylink.com</li>
+          </ul>
+        </div>
+        <form class="support-form" aria-label="Request a callback">
+          <h3>Request a callback</h3>
+          <label for="support-name">Name</label>
+          <input id="support-name" name="name" type="text" placeholder="Full name">
+          <label for="support-number">Phone</label>
+          <input id="support-number" name="phone" type="tel" placeholder="Mobile number">
+          <label for="support-topic">Topic</label>
+          <select id="support-topic" name="topic">
+            <option>Choose one</option>
+            <option>List my business</option>
+            <option>Advertising plans</option>
+            <option>Account support</option>
+          </select>
+          <button class="button button--secondary" type="button">Request now</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__grid">
+      <div>
+        <a class="brand brand--footer" href="#">CityLink</a>
+        <p>Connecting millions of customers with trusted local businesses across India.</p>
+      </div>
+      <div>
+        <h3>Company</h3>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Investor Relations</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Discover</h3>
+        <ul>
+          <li><a href="#">Sulekha Premium</a></li>
+          <li><a href="#">Partner Program</a></li>
+          <li><a href="#">Mobile App</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Resources</h3>
+        <ul>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Safety Tips</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <small>© 2025 CityLink Classifieds Pvt. Ltd. All rights reserved.</small>
+      <div class="social">
+        <a href="#" aria-label="Follow on Facebook">Fb</a>
+        <a href="#" aria-label="Follow on Instagram">Ig</a>
+        <a href="#" aria-label="Follow on LinkedIn">Li</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
