@@ -1,6 +1,595 @@
-<html>
-	<body bg color="red<br>">
-		<h1>This is secound one Hellow This is Test Jenkins<br>
-			test two---LAST Trails----PROD </h1>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>San Diego South Asian Marketplace</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #a83279;
+      --primary-dark: #822563;
+      --secondary: #f37335;
+      --accent: #f6d365;
+      --text: #1f1f1f;
+      --muted: #616161;
+      --bg: #fffaf4;
+      --card: #ffffff;
+      --border: #f0e0d2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    header {
+      background: linear-gradient(135deg, rgba(168, 50, 121, 0.95), rgba(243, 115, 53, 0.95)),
+        url('https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=1600&q=80') center/cover;
+      color: white;
+      padding: 1.5rem 0 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(0, 0, 0, 0.1), transparent 40%);
+      pointer-events: none;
+    }
+
+    .container {
+      width: min(1200px, 92%);
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 3rem;
+    }
+
+    .logo {
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .logo span {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.4em;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+      font-weight: 500;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.3rem);
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      max-width: 520px;
+      margin-bottom: 2rem;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.9rem 1.8rem;
+      border-radius: 999px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary {
+      background: white;
+      color: var(--primary);
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      color: white;
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      padding: 1.8rem;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .hero-card h3 {
+      margin-bottom: 0.5rem;
+      font-size: 1.2rem;
+    }
+
+    section {
+      padding: 4rem 0;
+    }
+
+    .section-headline {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 2rem;
+    }
+
+    .section-headline span {
+      color: var(--primary);
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      box-shadow: 0 35px 60px -40px rgba(168, 50, 121, 0.35);
+    }
+
+    .card small {
+      color: var(--muted);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .pill {
+      display: inline-flex;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(168, 50, 121, 0.12);
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .highlight-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .highlight-item {
+      border-left: 4px solid var(--secondary);
+      background: #fff9f4;
+      padding: 1.2rem 1.5rem;
+      border-radius: 12px;
+    }
+
+    .menu-card {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .menu-card ul {
+      list-style: none;
+      display: grid;
+      gap: 0.8rem;
+    }
+
+    .menu-card li {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dashed var(--border);
+      padding-bottom: 0.4rem;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .step {
+      background: #1f1f1f;
+      color: white;
+      border-radius: 18px;
+      padding: 1.5rem;
+    }
+
+    .step span {
+      display: inline-flex;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(246, 211, 101, 0.2);
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+
+    .site-builder {
+      background: white;
+      border-radius: 24px;
+      padding: 2rem;
+      border: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      align-items: center;
+      box-shadow: 0 45px 90px -50px rgba(31, 31, 31, 0.35);
+    }
+
+    .site-builder ul {
+      list-style: none;
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .site-builder li {
+      display: flex;
+      gap: 0.9rem;
+      align-items: flex-start;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--primary);
+      margin-top: 0.4rem;
+    }
+
+    .cta-panel {
+      background: linear-gradient(135deg, #1f1f1f, #40244b);
+      color: white;
+      border-radius: 24px;
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      align-items: center;
+    }
+
+    form {
+      display: grid;
+      gap: 1rem;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font: inherit;
+      background: white;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    footer {
+      background: #1f1f1f;
+      color: white;
+      padding: 2.5rem 0;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+    }
+
+    .footer-grid ul {
+      list-style: none;
+      display: grid;
+      gap: 0.4rem;
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    @media (max-width: 640px) {
+      nav ul {
+        flex-wrap: wrap;
+        gap: 0.8rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">
+          SAN DIEGO
+          <span>SOUTH ASIAN MARKETPLACE</span>
+        </div>
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#restaurants">Restaurants</a></li>
+          <li><a href="#toolkit">Vendor Toolkit</a></li>
+          <li><a href="#site-builder">Site Builder</a></li>
+          <li><a href="#contact">Join</a></li>
+        </ul>
+      </nav>
+
+      <div class="hero">
+        <div>
+          <p class="pill">For the San Diego South Asian community</p>
+          <h1>Discover, hire, and empower local South Asian talent.</h1>
+          <p>Modeled on the utility of Sulekha, curated specifically for San Diego. From classical music gurus to henna
+            artists and restaurant owners showcasing their menus, our marketplace keeps community culture thriving.</p>
+          <div class="cta-group">
+            <a class="btn btn-primary" href="#contact">List Your Service</a>
+            <a class="btn btn-outline" href="#site-builder">Build Your Mini-Site</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <small>LIVE REQUESTS</small>
+          <h3>Bharatanatyam instructor for weekend classes</h3>
+          <p>Family in Carmel Valley seeking an advanced guru for teens.</p>
+          <hr style="border-color: rgba(255,255,255,0.3); margin: 1.5rem 0;">
+          <h3>Henna collective seeking bridal collabs</h3>
+          <p>Vendors prepping for 2025 wedding season; join the shared calendar.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="services">
+      <div class="container">
+        <div class="section-headline">
+          <span>Marketplace Highlights</span>
+          <h2>Community services spanning traditions, wellness, and celebrations.</h2>
+        </div>
+        <div class="cards-grid">
+          <article class="card">
+            <small>Performing Arts</small>
+            <h3>Classical Music & Dance</h3>
+            <p>Find Carnatic vocalists, mridangam coaches, Hindustani sitar teachers, and Kathak/Bharatanatyam gurus
+              offering studio or virtual lessons across San Diego.</p>
+            <div class="highlight-list">
+              <div class="highlight-item">Verified teaching credentials</div>
+              <div class="highlight-item">Recurring class scheduling</div>
+            </div>
+          </article>
+          <article class="card">
+            <small>Beauty & Events</small>
+            <h3>Henna, Bridal Makeup & Styling</h3>
+            <p>Book San Diego’s top mehndi collectives, bridal glam squads, saree draping artists, and destination event
+              stylists familiar with South Asian ceremonies.</p>
+            <div class="highlight-list">
+              <div class="highlight-item">Portfolio-ready galleries</div>
+              <div class="highlight-item">Wedding week availability tracker</div>
+            </div>
+          </article>
+          <article class="card">
+            <small>Culture & Wellness</small>
+            <h3>Community Pros</h3>
+            <p>Ayurvedic wellness coaches, temple priests for pujas, language tutors, and independent caterers ready for
+              Diwali, Eid, Vaisakhi, and Navratri gatherings.</p>
+            <div class="highlight-list">
+              <div class="highlight-item">Service ratings by neighbors</div>
+              <div class="highlight-item">Event package templates</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="restaurants" style="background: #fff;">
+      <div class="container">
+        <div class="section-headline">
+          <span>Restaurant Partners</span>
+          <h2>Spotlight local restaurants and cloud kitchens, menu-first.</h2>
+        </div>
+        <div class="card menu-card">
+          <div>
+            <p class="pill">Example Feature</p>
+            <h3>Bombay by the Coast · La Jolla</h3>
+            <p>Upload rotating menus, share thali nights, and embed QR codes for delivery partners. Vendors keep full
+              control with instant edits.</p>
+            <a class="btn btn-primary" href="#contact">Submit Your Menu</a>
+          </div>
+          <div>
+            <h4>Weekend Menu Preview</h4>
+            <ul>
+              <li><span>Goan Prawn Curry</span><strong>$19</strong></li>
+              <li><span>Paneer Pepper Fry</span><strong>$17</strong></li>
+              <li><span>Malabar Parotta Basket</span><strong>$8</strong></li>
+              <li><span>Payasam Flight</span><strong>$11</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="toolkit">
+      <div class="container">
+        <div class="section-headline">
+          <span>How It Works</span>
+          <h2>Simple workflow for seekers and providers.</h2>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <span>1</span>
+            <h4>Create a Listing</h4>
+            <p>Describe your service, coverage areas from Carlsbad to Chula Vista, upload media, and link WhatsApp or
+              Calendly.</p>
+          </div>
+          <div class="step">
+            <span>2</span>
+            <h4>Match & Message</h4>
+            <p>Receive inquiries via email, SMS, or in-app chat. Respond with quotes, class schedules, or menu PDFs.</p>
+          </div>
+          <div class="step">
+            <span>3</span>
+            <h4>Grow with Insights</h4>
+            <p>Track views, saved vendors, and seasonal demand to plan workshops, pop-ups, or catering drops.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="site-builder">
+      <div class="container site-builder">
+        <div>
+          <p class="pill">Mini-site studio</p>
+          <h2>Launch a branded microsite in a weekend.</h2>
+          <p>Vendors can auto-generate a one-page site hosted under their own domain or on our `sdsa.market` subdomain.
+            Content syncs with your marketplace listing so updates happen once.</p>
+          <div class="cta-group">
+            <a class="btn btn-primary" href="#contact">Request Onboarding</a>
+            <a class="btn btn-outline" href="#">See Templates</a>
+          </div>
+        </div>
+        <ul>
+          <li>
+            <span class="dot"></span>
+            <div>
+              <strong>Template Library</strong>
+              <p>Cultural motifs, festival landing pages, seasonal menu layouts.</p>
+            </div>
+          </li>
+          <li>
+            <span class="dot"></span>
+            <div>
+              <strong>Integrated Booking</strong>
+              <p>Embed Calendly, Google Calendar, or Square appointments without code.</p>
+            </div>
+          </li>
+          <li>
+            <span class="dot"></span>
+            <div>
+              <strong>E-commerce Ready</strong>
+              <p>Optional Stripe checkout for workshops, merch, or prepaid catering.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section style="padding-bottom: 6rem;">
+      <div class="container cta-panel">
+        <div>
+          <p class="pill" style="background: rgba(255,255,255,0.15); color: white;">Community Bulletin</p>
+          <h2>Monthly vendor roundtables, grant alerts, and pop-up calendars.</h2>
+          <p>Sign up for curated intelligence tailored to South Asian entrepreneurs in San Diego—arts districts, Little
+            India in Artesia partnerships, Miramar commissary kitchens, and more.</p>
+        </div>
+        <form id="contact">
+          <input type="text" placeholder="Full name" required />
+          <input type="email" placeholder="Business email" required />
+          <select>
+            <option value="">I offer...</option>
+            <option>Classical music/dance classes</option>
+            <option>Henna / bridal makeup</option>
+            <option>Restaurant / cloud kitchen</option>
+            <option>Culture & wellness services</option>
+            <option>Event planning / decor</option>
+          </select>
+          <textarea placeholder="Tell us what you need help with (menu uploads, site build, bookings...)"></textarea>
+          <button class="btn btn-primary" type="submit">Join the Marketplace</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <div class="logo">SAN DIEGO <span>SOUTH ASIAN MARKETPLACE</span></div>
+        <p style="margin-top: 0.8rem; color: rgba(255,255,255,0.75);">Connecting classical arts, culinary masters, and
+          creative entrepreneurs across San Diego County.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li>Submit a listing</li>
+          <li>Request site builder</li>
+          <li>Community calendar</li>
+          <li>Support center</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Neighborhood Hubs</h4>
+        <ul>
+          <li>UTC & La Jolla</li>
+          <li>North County Coastal</li>
+          <li>Mission Valley</li>
+          <li>South Bay</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Stay Connected</h4>
+        <ul>
+          <li>hello@sdsa.market</li>
+          <li>@sandiegosouthasian</li>
+          <li>Vendor WhatsApp group</li>
+          <li>Monthly newsletter</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container" style="margin-top: 2rem; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 1rem; text-align: center; color: rgba(255,255,255,0.6);">
+      © 2025 San Diego South Asian Marketplace. Inspired by Sulekha, built for our city.
+    </div>
+  </footer>
 </body>
+
 </html>
